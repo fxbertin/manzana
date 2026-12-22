@@ -11,6 +11,8 @@ window.Mz={L:L,get:get,set:set,
 speak:function(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=L.locale;speechSynthesis.speak(u)},
 touch:function(){var a=days(),t=new Date().toISOString().slice(0,10);if(a.indexOf(t)<0){a.push(t);set('mz-days',JSON.stringify(a))}}};
 d.querySelectorAll('[data-speak]').forEach(function(b){b.onclick=function(){Mz.speak(d.querySelector(b.dataset.speak).textContent)}});
+var hb=d.getElementById('howbox');
+if(hb){var sk='mz-seen-'+hb.dataset.g;if(!get(sk)){hb.open=true;set(sk,'1')}}
 var dn=d.getElementById('days');if(dn)dn.textContent=days().length;
 var ex=d.getElementById('export');
 if(ex)ex.onclick=function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('mz-')===0)o[k]=localStorage.getItem(k)}

@@ -62,3 +62,11 @@ h3{font-family:Georgia,"Times New Roman",serif;color:var(--teal2);font-size:1.15
 .cell.found.sel{background:var(--sun);border-color:#c25e00}
 .grid{touch-action:none;user-select:none;-webkit-user-select:none}
 .cell{-webkit-tap-highlight-color:transparent}
+details{margin:.8rem 0}
+summary{cursor:pointer;min-height:3.2rem;display:flex;align-items:center;gap:.5rem;padding:.4rem 1rem;border:2px solid var(--teal);border-radius:.6rem;background:#fff;color:var(--teal2);font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸"}
+details[open]>summary::before{content:"▾"}
+details>:not(summary){margin-left:.2rem;margin-right:.2rem}
+.lead{margin:.2rem 0 .4rem}
+.about h2{font-size:1.15rem;margin-top:1rem}

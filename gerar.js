@@ -37,11 +37,11 @@ ${GROUPS.map(gr=>`<h3>${t['grp_'+gr[0]]}</h3>`+gr[1].map(g=>`<a class="card" hre
 <div class="row"><button id="export">${t.export}</button><label class="btn">${t.import}<input id="import" type="file" accept=".json,application/json" hidden></label></div>`;
   }else{
     body=`<p><a class="btn" href="${href(f,l,'home')}">← ${t.back}</a></p>
-<h1>${t[k+'_h1']}</h1><p id="how">${t[k+'_how']}</p>
-<div class="row"><button data-speak="#how">🔊 ${t.listen}</button>${k==='ditado'?`<button data-speak="#q">🔊 ${t.listen_q}</button>`:''}</div>
-<div class="row" role="group" aria-label="${t[k+'_levels']}"><span>${t[k+'_levels']}:</span>${LV[k].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div>
+<h1>${t[k+'_h1']}</h1><p class="lead">${t[k+'_short']}</p>
+<details class="how" id="howbox" data-g="${k}"><summary>${t.how_btn}</summary><p id="how">${t[k+'_how']}</p><div class="row"><button data-speak="#how">🔊 ${t.listen}</button></div></details>
+<div class="row" role="group" aria-label="${t[k+'_levels']}"><span>${t[k+'_levels']}:</span>${LV[k].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div>${k==='ditado'?`<div class="row"><button data-speak="#q">🔊 ${t.listen_q}</button></div>`:''}
 ${k==='ditado'?'<p id="q" class="frase"></p>':'<div id="board" class="board"></div>'}${k==='caca'?'<ul id="words" class="words"></ul>':''}${k==='sumiu'?`<div class="row"><button id="go">${t.ready}</button></div>`:''}${k!=='memory'&&k!=='caca'?'<div id="opts" class="row"></div>':''}${k==='embar'||k==='caca'?`<div class="row"><button id="clear">${t.clear}</button></div>`:''}<p id="msg" class="msg" role="status"></p>${k!=='memory'?`<div class="row"><button id="next" hidden>${t.next}</button></div>`:''}
-<h2>${t.trains_h2}</h2><p>${t[k+'_trains']}</p><h2>${t.tips_h2}</h2><p>${t[k+'_tips']}</p>`;
+<details class="about"><summary>${t.about_btn}</summary><h2>${t.trains_h2}</h2><p>${t[k+'_trains']}</p><h2>${t.tips_h2}</h2><p>${t[k+'_tips']}</p></details>`;
   }
   const foot=`</main><footer>${t.disclaimer}</footer>
 <script src="${a}/i18n.js"></script><script src="${a}/app.js"></script>${k==='home'?'':`<script src="${a}/${({memory:'pares',sumiu:'sumiu',ditado:'ditado',seq:'seq',troco:'troco',dif:'dif',cat:'cat',hora:'hora',caca:'caca',embar:'embar'})[k]}.js"></script>`}
