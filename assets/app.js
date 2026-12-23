@@ -13,6 +13,7 @@ touch:function(){var a=days(),t=new Date().toISOString().slice(0,10);if(a.indexO
 d.querySelectorAll('[data-speak]').forEach(function(b){b.onclick=function(){Mz.speak(d.querySelector(b.dataset.speak).textContent)}});
 var hb=d.getElementById('howbox');
 if(hb){var sk='mz-seen-'+hb.dataset.g;if(!get(sk)){hb.open=true;set(sk,'1')}}
+if(typeof navigator!=='undefined'&&navigator.serviceWorker&&/^https?:$/.test(location.protocol)){var cs=d.currentScript;if(cs&&cs.src)navigator.serviceWorker.register(cs.src.replace(/assets\/app\.js.*$/,'sw.js')).catch(function(){})}
 var dn=d.getElementById('days');if(dn)dn.textContent=days().length;
 var ex=d.getElementById('export');
 if(ex)ex.onclick=function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('mz-')===0)o[k]=localStorage.getItem(k)}

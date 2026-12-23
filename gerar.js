@@ -1,7 +1,7 @@
 // Gera as páginas pt/en, sitemap.xml e robots.txt a partir de assets/i18n.js
 // Uso: BASE=https://usuario.github.io/manzana/ node gerar.js
 const fs=require('fs'),path=require('path'),T=require('./assets/i18n.js');
-const BASE=process.env.BASE||'https://SEU-USUARIO.github.io/manzana/';
+const BASE=process.env.BASE||'https://fxbertin.github.io/manzana/';
 const kp=Object.keys(T.pt).sort().join(),ke=Object.keys(T.en).sort().join();
 if(kp!==ke){console.error('ERRO: pt e en têm chaves diferentes');process.exit(1)}
 const P={pt:{home:'index.html',memory:'jogos/jogo-da-memoria/index.html',sumiu:'jogos/o-que-sumiu/index.html',ditado:'jogos/complete-o-ditado/index.html',seq:'jogos/qual-e-o-proximo/index.html',troco:'jogos/troco-e-compras/index.html',dif:'jogos/ache-o-diferente/index.html',cat:'jogos/qual-nao-combina/index.html',hora:'jogos/que-horas-sao/index.html',caca:'jogos/caca-palavras/index.html',embar:'jogos/palavra-embaralhada/index.html'},en:{home:'en/index.html',memory:'en/games/memory-game/index.html',sumiu:'en/games/whats-missing/index.html',ditado:'en/games/finish-the-saying/index.html',seq:'en/games/what-comes-next/index.html',troco:'en/games/making-change/index.html',dif:'en/games/spot-the-odd-one/index.html',cat:'en/games/odd-one-out/index.html',hora:'en/games/what-time-is-it/index.html',caca:'en/games/word-search/index.html',embar:'en/games/word-scramble/index.html'}};
@@ -13,7 +13,7 @@ const LV={memory:[6,8,12],sumiu:[5,7,9],ditado:[2,3,4],seq:[1,2,3],troco:[1,2,3]
 const GROUPS=[['words',['caca','embar','ditado']],['mem',['memory','sumiu']],['att',['dif','seq','cat']],['life',['troco','hora']]];
 const hasOg=l=>fs.existsSync('assets/og-'+l+'.png');
 function page(l,k){
-  const t=T[l],o=l==='pt'?'en':'pt',f=P[l][k],a=sl(path.relative(path.dirname(f),'assets'));
+  const t=T[l],o=l==='pt'?'en':'pt',f=P[l][k],a=sl(path.relative(path.dirname(f),'assets')),root=sl(path.relative(path.dirname(f),'.'))||'.';
   const title=t[k+'_title'],desc=t[k+'_desc'];
   const ld={'@context':'https://schema.org','@type':k==='home'?'WebSite':'WebApplication',name:k==='home'?t.name:t[k+'_h1'],url:url(l,k),inLanguage:t.lang,description:desc};
   if(k!=='home'){ld.applicationCategory='GameApplication';ld.operatingSystem='Web';ld.offers={'@type':'Offer',price:'0',priceCurrency:'USD'}}
@@ -23,13 +23,14 @@ function page(l,k){
 <link rel="canonical" href="${url(l,k)}">
 <link rel="alternate" hreflang="pt-BR" href="${url('pt',k)}"><link rel="alternate" hreflang="en" href="${url('en',k)}"><link rel="alternate" hreflang="x-default" href="${url('pt',k)}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url(l,k)}"><meta property="og:locale" content="${t.locale.replace('-','_')}">${hasOg(l)?`<meta property="og:image" content="${BASE}assets/og-${l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`:''}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍎%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="${a}/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍎%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="${a}/style.css"><link rel="manifest" href="${root}/manifest-${l}.webmanifest"><link rel="apple-touch-icon" href="${a}/icons/apple-touch-icon.png"><meta name="theme-color" content="#0f5c6e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Manzana">
 <script type="application/ld+json">${JSON.stringify(ld)}</script></head><body>
 <header><a class="brand" href="${href(f,l,'home')}">🍎 ${t.name}</a><nav><button data-fs="-2" aria-label="${t.smaller}">A−</button><button data-fs="2" aria-label="${t.larger}">A+</button><a class="btn" href="${href(f,o,k)}" hreflang="${T[o].lang}" lang="${T[o].lang}">${T[o].lang_name}</a></nav></header><main>
 `;
   let body;
   if(k==='home'){
-    body=`<h1>${t.h1}</h1><p>${t.intro}</p><p>${t.family}</p>
+    body=`<h1>${t.h1}</h1>
+<details class="how" id="howbox" data-g="home"><summary>${t.home_btn}</summary><p>${t.intro}</p><p>${t.family}</p></details>
 <h2>${t.games_h2}</h2>
 ${GROUPS.map(gr=>`<h3>${t['grp_'+gr[0]]}</h3>`+gr[1].map(g=>`<a class="card" href="${href(f,l,g)}"><strong>${t[g+'_name']}</strong><br>${t[g+'_short']}</a>`).join('\n')).join('\n')}
 <h2>${t.progress_h2}</h2>
@@ -47,10 +48,24 @@ ${k==='ditado'?'<p id="q" class="frase"></p>':'<div id="board" class="board"></d
 <script src="${a}/i18n.js"></script><script src="${a}/app.js"></script>${k==='home'?'':`<script src="${a}/${({memory:'pares',sumiu:'sumiu',ditado:'ditado',seq:'seq',troco:'troco',dif:'dif',cat:'cat',hora:'hora',caca:'caca',embar:'embar'})[k]}.js"></script>`}
 </body></html>
 `;
+  if(/undefined/.test(head+body+foot)){console.error('ERRO: "undefined" em '+f);process.exit(1)}
   fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,head+body+foot);
 }
 for(const l of ['pt','en'])for(const k of ['home','memory','sumiu','ditado','seq','troco','dif','cat','hora','caca','embar'])page(l,k);
 const urls=['home','memory','sumiu','ditado','seq','troco','dif','cat','hora','caca','embar'].map(k=>`<url><loc>${url('pt',k)}</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="${url('pt',k)}"/><xhtml:link rel="alternate" hreflang="en" href="${url('en',k)}"/></url>\n<url><loc>${url('en',k)}</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="${url('pt',k)}"/><xhtml:link rel="alternate" hreflang="en" href="${url('en',k)}"/></url>`).join('\n');
 fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
 fs.writeFileSync('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+const ver=Date.now().toString(36),ls=d=>fs.existsSync(d)?fs.readdirSync(d).filter(x=>fs.statSync(d+'/'+x).isFile()):[];
+const pre=['./',...Object.values(P.pt),...Object.values(P.en),'manifest-pt.webmanifest','manifest-en.webmanifest',...ls('assets').filter(x=>!/^og-/.test(x)).map(x=>'assets/'+x),...ls('assets/icons').map(x=>'assets/icons/'+x)];
+fs.writeFileSync('sw.js',`const CACHE='manzana-${ver}';
+const PRE=${JSON.stringify(pre)};
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE.map(p=>new URL(p,self.registration.scope).href))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(caches.open(CACHE).then(c=>c.match(r,{ignoreSearch:true}).then(hit=>{
+const net=fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>hit);
+e.waitUntil(net.catch(()=>{}));return hit||net})))});
+`);
+for(const l of ['pt','en'])fs.writeFileSync('manifest-'+l+'.webmanifest',JSON.stringify({name:'Manzana',short_name:'Manzana',description:T[l].home_desc,lang:T[l].lang,start_url:P[l].home,scope:'./',display:'standalone',background_color:'#f4f8f6',theme_color:'#0f5c6e',icons:[{src:'assets/icons/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'assets/icons/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'assets/icons/icon-192.png',sizes:'192x192',type:'image/png',purpose:'maskable'},{src:'assets/icons/icon-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,1));
 console.log('OK: páginas, sitemap.xml e robots.txt | chaves pt/en iguais:',Object.keys(T.pt).length);

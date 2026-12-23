@@ -1,0 +1,37 @@
+{
+ "name": "Manzana",
+ "short_name": "Manzana",
+ "description": "Jogos gratuitos para exercitar memória, atenção e raciocínio. Letras grandes, sem pressa e sem cadastro. Para idosos e para fazer em família.",
+ "lang": "pt-BR",
+ "start_url": "index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f8f6",
+ "theme_color": "#0f5c6e",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
