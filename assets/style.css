@@ -70,3 +70,6 @@ details[open]>summary::before{content:"▾"}
 details>:not(summary){margin-left:.2rem;margin-right:.2rem}
 .lead{margin:.2rem 0 .4rem}
 .about h2{font-size:1.15rem;margin-top:1rem}
+.pontos{display:flex;justify-content:center;margin:1rem 0}
+.pontos svg{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pontos circle{cursor:pointer}
