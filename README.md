@@ -16,3 +16,5 @@ Site de estímulo mental para idosos, em português (`/`) e inglês (`/en/`). HT
 
 - Calendário (`cal.js`) e Jogo das diferenças (`erros.js`, duas cenas em SVG; cada item tem a versão normal e a diferente).
 - O jogo das diferenças tem 6 cenas (casa, praia, cozinha, fazenda, aquário, noite), mostradas em sequência.
+- Dominó de figuras (`domino.js`): a corrente não repete figuras, então só uma peça encaixa por vez.
+- Labirinto (`lab.js`): 5x5, 7x7 e 9x9, gerado a cada partida; toque em linha reta ou setas do teclado.

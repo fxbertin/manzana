@@ -96,3 +96,10 @@ details>:not(summary){margin-left:.2rem;margin-right:.2rem}
 .cal{width:100%;border-collapse:collapse;text-align:center;background:#fff;font-size:.9rem}
 .cal td,.cal th{border:1px solid var(--line);padding:.35rem 0}
 .cal .hoje{background:var(--sunbg);font-weight:700;outline:3px solid var(--sun)}
+.corrente{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:1rem 0}
+.domino{display:inline-flex;margin:.2rem;padding:0;background:#fff;color:#16212b;border:3px solid #16212b;border-radius:.6rem;font-size:2rem;line-height:1}
+.domino span{padding:.5rem .45rem;min-width:1.3em;text-align:center}
+.domino span+span{border-left:3px solid #16212b}
+.domino.vaga{border-style:dashed}
+.lab{margin:1rem 0}
+.lab svg{display:block;width:100%;max-width:32rem;height:auto;margin:auto;cursor:pointer;touch-action:manipulation}
