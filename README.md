@@ -7,6 +7,8 @@ Site de estímulo mental para idosos, em português (`/`) e inglês (`/en/`). HT
 - Progresso: localStorage, chaves `mz-*`; exportar e importar na tela inicial.
 - SEO: canonical, hreflang, Open Graph, JSON-LD, sitemap. Imagens de prévia: `assets/og-pt.png` e `assets/og-en.png` (1200x630); o gerador inclui as tags se os arquivos existirem.
 - Palavras cruzadas (`assets/cross.js`; dicas em `xw` no i18n, formato `PALAVRA:dica|...`).
+- Monte palavras (`monte.js`; conjuntos em `sets` no i18n) e Sudoku de figuras (`sudoku.js`).
+- O app se atualiza sozinho: publique após rodar `node gerar.js`.
 - Jogos: Pares (`assets/pares.js`) , O que sumiu? (`assets/sumiu.js`) , Complete o ditado (`assets/ditado.js`; ditados em `sayings` no i18n, próprios de cada idioma).
 - PWA: `manifest-pt.webmanifest`, `manifest-en.webmanifest`, `sw.js` (gerado pelo `gerar.js`, guarda o site para uso offline, cache atualizado a cada geração) e ícones em `assets/icons/`. Só funciona em https (GitHub Pages), não abrindo o arquivo direto do disco. No celular: abrir o site e usar "Adicionar à tela inicial" / "Instalar app".
 - O `gerar.js` aborta se algum texto sair como "undefined" nas páginas.

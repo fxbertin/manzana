@@ -2,10 +2,10 @@
 var d=document,r=d.documentElement,L=(window.I18N||{})[r.lang.slice(0,2)]||{};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var fs=+get('mz-fs')||22;
-function setFs(n){fs=Math.min(32,Math.max(18,n));r.style.setProperty('--fs',fs+'px');set('mz-fs',fs)}
+var fs=+get('mz-fs2')||19;
+function setFs(n){fs=Math.min(32,Math.max(16,n));r.style.setProperty('--fs',fs+'px')}
 setFs(fs);
-d.querySelectorAll('[data-fs]').forEach(function(b){b.onclick=function(){setFs(fs+ +b.dataset.fs)}});
+d.querySelectorAll('[data-fs]').forEach(function(b){b.onclick=function(){setFs(fs+ +b.dataset.fs);set('mz-fs2',fs)}});
 function days(){try{return JSON.parse(get('mz-days')||'[]')}catch(e){return[]}}
 window.Mz={L:L,get:get,set:set,
 speak:function(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=L.locale;speechSynthesis.speak(u)},
@@ -13,7 +13,21 @@ touch:function(){var a=days(),t=new Date().toISOString().slice(0,10);if(a.indexO
 d.querySelectorAll('[data-speak]').forEach(function(b){b.onclick=function(){Mz.speak(d.querySelector(b.dataset.speak).textContent)}});
 var hb=d.getElementById('howbox');
 if(hb){var sk='mz-seen-'+hb.dataset.g;if(!get(sk)){hb.open=true;set(sk,'1')}}
-if(typeof navigator!=='undefined'&&navigator.serviceWorker&&/^https?:$/.test(location.protocol)){var cs=d.currentScript;if(cs&&cs.src)navigator.serviceWorker.register(cs.src.replace(/assets\/app\.js.*$/,'sw.js')).catch(function(){})}
+var nav=typeof navigator!=='undefined'?navigator:{},sw=nav.serviceWorker,cs=d.currentScript;
+if(sw&&cs&&cs.src&&/^https?:$/.test(location.protocol)){
+var had=!!sw.controller,used=false,pending=false,done=false;
+var reload=function(){if(!done){done=true;location.reload()}};
+['pointerdown','keydown'].forEach(function(ev){d.addEventListener(ev,function(){used=true})});
+sw.addEventListener('controllerchange',function(){if(!had){had=true;return}if(used&&d.visibilityState==='visible')pending=true;else reload()});
+sw.register(cs.src.replace(/assets\/app\.js.*$/,'sw.js'),{updateViaCache:'none'}).then(function(reg){
+d.addEventListener('visibilitychange',function(){if(pending&&d.visibilityState==='hidden')reload();else if(d.visibilityState==='visible')reg.update().catch(function(){})})}).catch(function(){})}
+var ib=d.getElementById('install');
+if(ib){var ask=null,ios=/iphone|ipad|ipod/i.test(nav.userAgent||'')||(nav.platform==='MacIntel'&&nav.maxTouchPoints>1);
+var app=nav.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+if(ios&&!app)ib.hidden=false;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;ib.hidden=app});
+window.addEventListener('appinstalled',function(){ib.hidden=true});
+ib.onclick=function(){if(ask){ask.prompt();ask=null;ib.hidden=true}else d.getElementById('ioshelp').hidden=false}}
 var dn=d.getElementById('days');if(dn)dn.textContent=days().length;
 var ex=d.getElementById('export');
 if(ex)ex.onclick=function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('mz-')===0)o[k]=localStorage.getItem(k)}
