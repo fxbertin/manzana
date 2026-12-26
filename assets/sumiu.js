@@ -10,7 +10,7 @@ var s=shuffle(POOL.slice());shown=s.slice(0,n);dis=s.slice(n,n+3);missing=shown[
 b.style.setProperty('--c',n==7?4:3);b.innerHTML='';shown.forEach(function(v){b.appendChild(cell(v))});
 op.innerHTML='';nx.hidden=true;go.hidden=false;m.textContent='';Mz.touch()}
 function ask(){
-go.hidden=true;b.innerHTML='';shown.forEach(function(v){b.appendChild(v===missing?cell('?','q'):cell(v))});
+if(go.hidden)return;go.hidden=true;b.innerHTML='';op.innerHTML='';shown.forEach(function(v){b.appendChild(v===missing?cell('?','q'):cell(v))});
 m.textContent=L.question;
 shuffle([missing].concat(dis)).forEach(function(v){
 var x=document.createElement('button');x.className='opt';x.textContent=v;x.onclick=function(){pick(v)};op.appendChild(x)})}

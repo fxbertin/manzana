@@ -73,3 +73,12 @@ details>:not(summary){margin-left:.2rem;margin-right:.2rem}
 .pontos{display:flex;justify-content:center;margin:1rem 0}
 .pontos svg{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pontos circle{cursor:pointer}
+[hidden]{display:none!important}
+.xw{display:grid;gap:2px;grid-template-columns:repeat(var(--c),minmax(0,3.2rem));justify-content:center}
+.xw button{min-width:0;min-height:0;aspect-ratio:1;padding:0;border-radius:.25rem;font-size:min(1.3rem,6vw);font-weight:700;position:relative}
+.xw button small{position:absolute;top:0;left:2px;font-size:.55em;line-height:1.2}
+.xw button.sel{background:var(--sunbg)}
+.xw button.cur{border:4px solid var(--sun)}
+.xw button.ok{background:#d5efd9}
+.clues button{display:block;width:100%;text-align:left;margin:.3rem 0}
+.clues button.done{text-decoration:line-through;opacity:.7}
