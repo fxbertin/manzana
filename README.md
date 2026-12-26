@@ -15,3 +15,4 @@ Site de estímulo mental para idosos, em português (`/`) e inglês (`/en/`). HT
 - O `gerar.js` aborta se algum texto sair como "undefined" nas páginas.
 
 - Calendário (`cal.js`) e Jogo das diferenças (`erros.js`, duas cenas em SVG; cada item tem a versão normal e a diferente).
+- O jogo das diferenças tem 6 cenas (casa, praia, cozinha, fazenda, aquário, noite), mostradas em sequência.
