@@ -13,3 +13,5 @@ Site de estímulo mental para idosos, em português (`/`) e inglês (`/en/`). HT
 - Jogos: Pares (`assets/pares.js`) , O que sumiu? (`assets/sumiu.js`) , Complete o ditado (`assets/ditado.js`; ditados em `sayings` no i18n, próprios de cada idioma).
 - PWA: `manifest-pt.webmanifest`, `manifest-en.webmanifest`, `sw.js` (gerado pelo `gerar.js`, guarda o site para uso offline, cache atualizado a cada geração) e ícones em `assets/icons/`. Só funciona em https (GitHub Pages), não abrindo o arquivo direto do disco. No celular: abrir o site e usar "Adicionar à tela inicial" / "Instalar app".
 - O `gerar.js` aborta se algum texto sair como "undefined" nas páginas.
+
+- Calendário (`cal.js`) e Jogo das diferenças (`erros.js`, duas cenas em SVG; cada item tem a versão normal e a diferente).
