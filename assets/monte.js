@@ -9,7 +9,7 @@ p[1].split(',').forEach(function(x){var k=key(x),r=base.split('');
 if(k.length>2&&k.split('').every(function(c){var i=r.indexOf(c);if(i<0)return false;r.splice(i,1);return true}))w[k]=x.toUpperCase()});
 return{base:base,words:w}});
 function round(){
-var i;do{i=Math.floor(Math.random()*SETS.length)}while(i===idx||Object.keys(SETS[i].words).length<n);idx=i;
+var i=Mz.fresh('monte',SETS.map(function(_,j){return j}).filter(function(j){return Object.keys(SETS[j].words).length>=n}))[0];Mz.used('monte',i);idx=i;
 words=SETS[i].words;letters=shuffle(SETS[i].base.split(''));found=[];ans=[];done=false;nx.hidden=true;m.textContent='';draw();Mz.touch()}
 function draw(){
 b.className='';b.innerHTML='';var p=d.createElement('p');p.className='msg';p.textContent=L.monte_q.replace('{a}',found.length).replace('{b}',n);b.appendChild(p);

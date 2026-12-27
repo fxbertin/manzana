@@ -7,7 +7,11 @@ function setFs(n){fs=Math.min(32,Math.max(16,n));r.style.setProperty('--fs',fs+'
 setFs(fs);
 d.querySelectorAll('[data-fs]').forEach(function(b){b.onclick=function(){setFs(fs+ +b.dataset.fs);set('mz-fs2',fs)}});
 function days(){try{return JSON.parse(get('mz-days')||'[]')}catch(e){return[]}}
+function hist(k){try{return JSON.parse(get('mz-v-'+L.lang+k))||[]}catch(e){return[]}}
 window.Mz={L:L,get:get,set:set,
+// sorteia primeiro o que ainda não apareceu; depois, o que apareceu há mais tempo
+fresh:function(k,list,id){var h=hist(k);return list.map(function(e){return[h.indexOf(id?id(e):e),Math.random(),e]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(a){return a[2]})},
+used:function(k,v){set('mz-v-'+L.lang+k,JSON.stringify(hist(k).filter(function(x){return x!==v}).concat([v]).slice(-500)))},
 speak:function(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=L.locale;speechSynthesis.speak(u)},
 touch:function(){var a=days(),t=new Date().toISOString().slice(0,10);if(a.indexOf(t)<0){a.push(t);set('mz-days',JSON.stringify(a))}}};
 d.querySelectorAll('[data-speak]').forEach(function(b){b.onclick=function(){Mz.speak(d.querySelector(b.dataset.speak).textContent)}});

@@ -19,7 +19,7 @@ return nb}
 function put(e,r,c,down,nb){
 box=nb;placed.push({w:e.w,c:e.c,r:r,col:c,down:down});
 for(var i=0;i<e.w.length;i++){var k=(r+(down?i:0))+','+(c+(down?0:i));g[k]=g[k]||{ch:e.w[i],dir:[0,0]};g[k].dir[down?1:0]=1}}
-shuffle(ALL.slice()).forEach(function(e){
+Mz.fresh('cross',ALL,function(x){return x.w}).forEach(function(e){
 if(placed.length>=n||e.w.length>COLS)return;
 if(!placed.length){put(e,0,0,false,fit(e.w,0,0,false));return}
 var opts=[];
@@ -27,6 +27,7 @@ Object.keys(g).forEach(function(k){var p=k.split(','),v=g[k];
 for(var i=0;i<e.w.length;i++)if(e.w[i]===v.ch)[false,true].forEach(function(down){
 var r=+p[0]-(down?i:0),c=+p[1]-(down?0:i),nb=fit(e.w,r,c,down);if(nb)opts.push([r,c,down,nb])})});
 if(opts.length){var o=shuffle(opts)[0];put(e,o[0],o[1],o[2],o[3])}});
+placed.forEach(function(p){Mz.used('cross',p.w)});
 return{placed:placed,box:box}}
 function round(){
 var x,t=0;do{x=build()}while(x.placed.length<n&&t++<300);

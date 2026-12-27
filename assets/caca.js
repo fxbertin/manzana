@@ -21,7 +21,7 @@ var pool=W.filter(function(w){var n=key(w).length;return n>=lo&&n<=hi});
 for(var tries=0;tries<60;tries++){
 grid=[];for(var r=0;r<size;r++){grid.push([]);for(var c=0;c<size;c++)grid[r].push('')}
 placed=[];
-var ch=shuffle(pool.slice()).slice(0,CNT[lvl-1]).sort(function(a,z){return key(z).length-key(a).length});
+var ch=Mz.fresh('caca',pool).slice(0,CNT[lvl-1]);ch.forEach(function(w){Mz.used('caca',w)});ch=ch.sort(function(a,z){return key(z).length-key(a).length});
 if(ch.every(place))break}
 var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 for(var r=0;r<size;r++)for(var c=0;c<size;c++)if(grid[r][c]==='')grid[r][c]=A[rnd(0,25)]}

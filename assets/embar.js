@@ -6,7 +6,7 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 function score(){return L.score.replace('{a}',hits).replace('{b}',rounds)}
 function round(){
 var list=S.filter(function(e){var n=key(e[1]).length;return n>=LEN[lvl-1][0]&&n<=LEN[lvl-1][1]}),e;
-do{e=list[Math.floor(Math.random()*list.length)]}while(list.length>1&&e[1]===last);
+e=Mz.fresh('embar',list,function(x){return x[1]})[0];Mz.used('embar',e[1]);
 last=e[1];var k=key(e[1]),pool,t=0;
 do{pool=shuffle(k.split(''))}while(pool.join('')===k&&t++<10);
 cur={k:k,disp:e[1].normalize('NFC').split(''),emoji:e[0],pool:pool,ans:[],miss:false,done:false};
