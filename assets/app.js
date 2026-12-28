@@ -35,7 +35,7 @@ ib.onclick=function(){if(ask){ask.prompt();ask=null;ib.hidden=true}else d.getEle
 var dn=d.getElementById('days');if(dn)dn.textContent=days().length;
 var ex=d.getElementById('export');
 if(ex)ex.onclick=function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('mz-')===0)o[k]=localStorage.getItem(k)}
-var a=d.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='manzana-backup.json';a.click()};
+var a=d.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='zito-backup.json';a.click()};
 var im=d.getElementById('import');
 if(im)im.onchange=function(){im.files[0].text().then(function(t){var o=JSON.parse(t);Object.keys(o).filter(function(k){return k.indexOf('mz-')===0}).forEach(function(k){set(k,String(o[k]))});alert(L.imported);location.reload()}).catch(function(){alert(L.import_err)})};
 })();

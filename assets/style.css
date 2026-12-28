@@ -103,3 +103,5 @@ details>:not(summary){margin-left:.2rem;margin-right:.2rem}
 .domino.vaga{border-style:dashed}
 .lab{margin:1rem 0}
 .lab svg{display:block;width:100%;max-width:32rem;height:auto;margin:auto;cursor:pointer;touch-action:manipulation}
+.mascote{display:block;width:min(220px,55%);height:auto;margin:.5rem auto}
+.brand img{vertical-align:middle;border-radius:50%;margin-right:.2rem}
