@@ -10,6 +10,7 @@ const url=(l,k)=>BASE+P[l][k].replace(/index\.html$/,'');
 const href=(from,l,k)=>(sl(path.relative(path.dirname(from),path.dirname(P[l][k])))||'.')+'/index.html';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const LV={lab:[1,2,3],domino:[4,6,8],cal:[1,2,3],erros:[3,5,7],quadro:[1,2,3],monte:[4,6,8],sudoku:[1,2,3],cross:[4,6,8],memory:[6,8,12],sumiu:[5,7,9],ditado:[2,3,4],seq:[1,2,3],troco:[1,2,3],dif:[1,2,3],cat:[1,2,3],hora:[1,2,3],caca:[1,2,3],embar:[1,2,3],pontos:[1,2,3]};
+const thumb=require('./thumbs.js');
 const GROUPS=[['words',['cross','monte','caca','embar','ditado']],['mem',['memory','sumiu']],['att',['quadro','sudoku','dif','seq','cat','pontos','erros','domino','lab']],['life',['troco','hora','cal']]];
 const hasOg=l=>fs.existsSync('assets/og-'+l+'.png');
 function page(l,k){
@@ -34,7 +35,7 @@ function page(l,k){
 <details class="how" id="howbox" data-g="home"><summary>${t.home_btn}</summary><p>${t.intro}</p><p>${t.family}</p></details>
 <div class="row"><button id="install" hidden>📲 ${t.install}</button></div><p id="ioshelp" class="msg" hidden>${t.ios_help}</p>
 <h2>${t.games_h2}</h2>
-${GROUPS.map(gr=>`<h3>${t['grp_'+gr[0]]}</h3>`+gr[1].map(g=>`<a class="card" href="${href(f,l,g)}"><strong>${t[g+'_name']}</strong><br>${t[g+'_short']}</a>`).join('\n')).join('\n')}
+${GROUPS.map(gr=>`<h3>${t['grp_'+gr[0]]}</h3>`+gr[1].map(g=>`<a class="card" href="${href(f,l,g)}">${thumb(g,l)}<span><strong>${t[g+'_name']}</strong><br>${t[g+'_short']}</span></a>`).join('\n')).join('\n')}
 <h2>${t.progress_h2}</h2>
 <p>${t.days_played} <strong id="days">0</strong></p>
 <div class="row"><button id="export">${t.export}</button><label class="btn">${t.import}<input id="import" type="file" accept=".json,application/json" hidden></label></div>`;
