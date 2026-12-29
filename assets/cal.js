@@ -20,7 +20,7 @@ function round(){
 var r=make(lvl);miss=done=false;b.className='';b.innerHTML='<p class="frase" id="calq">'+r.q+'</p><div class="row"><button id="ler">🔊 '+L.listen+'</button></div>'+r.head;
 d.getElementById('ler').onclick=function(){Mz.speak(r.q)};o.innerHTML='';
 r.opts.forEach(function(v){var x=d.createElement('button');x.className='opt txt';x.textContent=v;x.onclick=function(){
-if(done)return;if(v===r.ans){done=true;rounds++;if(!miss)hits++;x.classList.add('ok');m.textContent=L.right+' '+L.score.replace('{a}',hits).replace('{b}',rounds);nx.hidden=false}
+if(done)return;if(v===r.ans){done=true;rounds++;if(!miss)hits++;x.classList.add('ok');Mz.win(true);m.textContent=L.right+' '+L.score.replace('{a}',hits).replace('{b}',rounds);nx.hidden=false}
 else{miss=true;x.disabled=true;m.textContent=L.cal_again}};o.appendChild(x)});
 nx.hidden=true;m.textContent='';Mz.touch()}
 nx.onclick=round;

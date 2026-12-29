@@ -23,7 +23,7 @@ m.textContent=L.hora_q;nx.hidden=true;Mz.touch()}
 function answer(v){
 rounds++;var good=v===cur.ok;if(good)hits++;
 [].forEach.call(op.children,function(x){x.disabled=true;if(x.textContent===cur.ok)x.classList.add('ok')});
-m.textContent=(good?L.right:L.seq_wrong)+' '+score()+'\n'+L.hora_is.replace('{t}',cur.ok);nx.hidden=false;nx.focus()}
+Mz.win(good);m.textContent=(good?L.right:L.seq_wrong)+' '+score()+'\n'+L.hora_is.replace('{t}',cur.ok);nx.hidden=false;nx.focus()}
 nx.onclick=round;
 document.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){
 lvl=+x.dataset.n;hits=rounds=0;document.querySelectorAll('[data-n]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});round()}});

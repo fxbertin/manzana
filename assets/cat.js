@@ -16,7 +16,7 @@ m.textContent=L.cat_q;nx.hidden=true;Mz.touch()}
 function answer(v){
 rounds++;var ok=v===cur.odd;if(ok)hits++;
 [].forEach.call(op.children,function(x){x.disabled=true;if(x.textContent===cur.odd)x.classList.add('ok')});
-m.textContent=(ok?L.right:L.seq_wrong)+' '+score()+'\n'+L.cat_sum.replace('{g}',L.catnames[cur.g]).replace('{i}',L.catnames[cur.i]);nx.hidden=false;nx.focus()}
+Mz.win(ok);m.textContent=(ok?L.right:L.seq_wrong)+' '+score()+'\n'+L.cat_sum.replace('{g}',L.catnames[cur.g]).replace('{i}',L.catnames[cur.i]);nx.hidden=false;nx.focus()}
 nx.onclick=round;
 document.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){
 lvl=+x.dataset.n;hits=rounds=0;document.querySelectorAll('[data-n]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});round()}});

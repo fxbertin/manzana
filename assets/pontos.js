@@ -23,7 +23,7 @@ b.className='pontos';b.innerHTML=s+'</svg>'}
 function tap(i){
 if(done||i<next)return;
 if(i===next){next++;hint=false;
-if(next===cur.pts.length){done=true;m.textContent=L.pontos_done.replace('{n}',L.dnames[cur.id]);nx.hidden=false;nx.focus()}
+if(next===cur.pts.length){done=true;Mz.win(true);m.textContent=L.pontos_done.replace('{n}',L.dnames[cur.id]);nx.hidden=false;nx.focus()}
 else m.textContent=L.pontos_q;
 draw()}
 else{hint=true;m.textContent=L.pontos_hint.replace('{n}',next+1);draw()}}

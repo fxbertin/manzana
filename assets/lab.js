@@ -24,7 +24,7 @@ if(at()!==n*n-1)s+=emo(n*n-1,'🏠');s+=emo(at(),'🐶');
 b.firstChild.setAttribute('viewBox','-1 -1 '+(w+2)+' '+(w+2));b.firstChild.innerHTML=s}
 function step(c){var i=path.indexOf(c);if(i>=0)path.length=i+1;else path.push(c)}
 function move(to){if(at()===n*n-1)return;var r=line(links,n,at(),to);if(!r.length){m.textContent=L.lab_wall;return}
-r.forEach(step);draw();var end=at()===n*n-1;m.textContent=end?L.lab_done:'';nx.hidden=!end;o.hidden=end}
+r.forEach(step);draw();var end=at()===n*n-1;Mz.win(end);m.textContent=end?L.lab_done:'';nx.hidden=!end;o.hidden=end}
 function round(){n=[5,7,9][lvl-1];links=make(n);path=[0];b.className='lab';b.innerHTML='<svg role="img" aria-label="'+L.lab_name+'"></svg>';
 b.firstChild.onclick=function(e){var r=this.getBoundingClientRect(),w=n*10+2;
 var x=Math.floor(((e.clientX-r.left)*w/r.width-1)/10),y=Math.floor(((e.clientY-r.top)*w/r.height-1)/10);

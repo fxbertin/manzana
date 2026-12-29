@@ -43,7 +43,7 @@ placed.forEach(function(p){if(!p.found&&p.k===s)hit=p});
 if(hit){
 hit.found=true;fc++;hit.li.className='done';
 sel.forEach(function(p){cells[p.r*size+p.c].classList.add('found')});setSel([]);
-if(fc===placed.length){m.textContent=L.caca_done;nx.hidden=false;nx.focus()}
+if(fc===placed.length){Mz.win(true);m.textContent=L.caca_done;nx.hidden=false;nx.focus()}
 else m.textContent=L.caca_found.replace('{w}',hit.w)+' '+count();
 return}
 var pre=placed.some(function(p){return !p.found&&p.k.indexOf(s)===0});

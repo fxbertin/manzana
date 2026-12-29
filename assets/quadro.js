@@ -27,7 +27,7 @@ opts.forEach(function(f){var x=d.createElement('button');x.className='opt fig';x
 x.setAttribute('aria-label',String(opts.indexOf(f)+1));
 x.onclick=function(){
 if(f!==right){x.disabled=true;m.textContent=L.quadro_no;return}
-[].forEach.call(op.children,function(y){y.disabled=true});x.classList.add('ok');draw(true);m.textContent=L.quadro_yes;nx.hidden=false;nx.focus()};
+[].forEach.call(op.children,function(y){y.disabled=true});x.classList.add('ok');draw(true);Mz.win(true);m.textContent=L.quadro_yes;nx.hidden=false;nx.focus()};
 op.appendChild(x)});
 Mz.touch()}
 function draw(show){

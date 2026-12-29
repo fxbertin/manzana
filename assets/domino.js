@@ -18,7 +18,7 @@ b.appendChild(c);o.innerHTML='';
 g.hand.forEach(function(p){var x=piece('button',p);x.onclick=function(){
 var i=p.indexOf(end());if(i<0){m.textContent=L.domino_again.replace('{f}',end());return}
 chain.push(i?[p[1],p[0]]:p);g.hand.splice(g.hand.indexOf(p),1);draw();
-m.textContent=g.hand.length?L.right:L.domino_done;nx.hidden=g.hand.length>0};o.appendChild(x)})}
+Mz.win(!g.hand.length);m.textContent=g.hand.length?L.right:L.domino_done;nx.hidden=g.hand.length>0};o.appendChild(x)})}
 function round(){g=make(n);chain=[g.start];draw();nx.hidden=true;m.textContent='';Mz.touch()}
 nx.onclick=round;
 d.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){n=+x.dataset.n;d.querySelectorAll('[data-n]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});round()}});

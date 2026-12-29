@@ -32,7 +32,7 @@ function page(l,k){
   if(k==='home'){
     body=`<img class="mascote" src="${href(f,l,'home').replace(/[^/]*$/,'')}${l==='pt'?'':'../'}assets/mascote.png" alt="Zito" width="220">
 <h1>${t.h1}</h1>
-<details class="how" id="howbox" data-g="home"><summary>${t.home_btn}</summary><p>${t.intro}</p><p>${t.family}</p></details>
+<details class="how" id="howbox" data-g="home"><summary>${t.home_btn}</summary><p>${t.intro}</p><p>${t.home_name}</p><p>${t.family}</p></details>
 <div class="row"><button id="install" hidden>📲 ${t.install}</button></div><p id="ioshelp" class="msg" hidden>${t.ios_help}</p>
 <h2>${t.games_h2}</h2>
 ${GROUPS.map(gr=>`<h3>${t['grp_'+gr[0]]}</h3>`+gr[1].map(g=>`<a class="card" href="${href(f,l,g)}">${thumb(g,l)}<span><strong>${t[g+'_name']}</strong><br>${t[g+'_short']}</span></a>`).join('\n')).join('\n')}

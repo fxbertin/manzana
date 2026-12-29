@@ -43,7 +43,8 @@ function select(w){
 sel=w;
 var need=w.keys.filter(function(k){return !cells[k].lock}).map(function(k){return cells[k].ch});
 var extra=[0,2,4][n/2-2],A='ABCDEFGHIJLMNOPRSTUV';
-while(extra--)need.push(A[Math.floor(Math.random()*A.length)]);
+var spare=shuffle(A.split('').filter(function(c){return sel.w.indexOf(c)<0}));
+need=need.concat(spare.slice(0,extra));
 pool=shuffle(need).map(function(ch){return{ch:ch,at:null}});
 w.keys.forEach(function(k){if(!cells[k].lock)cells[k].v=''});
 draw()}
@@ -59,7 +60,9 @@ op.innerHTML='';
 if(!won){
 var p=el('p','msg',sel.num+'. '+sel.c+' ('+sel.w.length+')');p.style.width='100%';op.appendChild(p);
 if(!sel.done){
-pool.forEach(function(l){var e=el('button','opt',l.ch);e.disabled=!!l.at;e.onclick=function(){var k=cursor();if(!k)return;cells[k].v=l.ch;l.at=k;check()};op.appendChild(e)});
+// um botão por letra: letra repetida aceita novos toques até completar a quantidade da palavra
+pool.forEach(function(t,i){if(pool.findIndex(function(o){return o.ch===t.ch})!==i)return;
+var l=pool.filter(function(o){return o.ch===t.ch&&!o.at})[0],e=el('button','opt',t.ch);e.disabled=!l;e.onclick=function(){var k=cursor();if(!k||!l)return;cells[k].v=l.ch;l.at=k;check()};op.appendChild(e)});
 var h=el('button','',L.cross_hint);h.onclick=hint;op.appendChild(h)}}
 list.innerHTML='';
 [false,true].forEach(function(down){list.appendChild(el('h3','',down?L.cross_down:L.cross_across));
@@ -73,7 +76,7 @@ select(sel);check()}
 function check(){
 var msg='';
 words.forEach(function(w){if(!w.done&&w.keys.every(function(k){return cells[k].v===cells[k].ch})){w.done=true;w.keys.forEach(function(k){cells[k].lock=true});msg=L.cross_word}});
-if(words.every(function(w){return w.done})){won=true;cl.hidden=true;nx.hidden=false;m.textContent=L.cross_done;draw();nx.focus();return}
+if(words.every(function(w){return w.done})){won=true;cl.hidden=true;nx.hidden=false;Mz.win(true);m.textContent=L.cross_done;draw();nx.focus();return}
 if(sel.done){select(words.filter(function(w){return !w.done})[0])}
 else{if(!cursor())msg=L.cross_again;draw()}
 m.textContent=msg}

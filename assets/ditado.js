@@ -15,7 +15,7 @@ function pick(v){
 rounds++;var ok=v===cur[1];if(ok)hits++;
 [].forEach.call(op.children,function(b){b.disabled=true;if(b.textContent===cur[1])b.classList.add('ok')});
 var s=q.querySelector('.blank');s.textContent=cur[1];s.className='blank filled';
-m.textContent=(ok?L.right:L.ditado_wrong)+' '+score();nx.hidden=false;nx.focus()}
+Mz.win(ok);m.textContent=(ok?L.right:L.ditado_wrong)+' '+score();nx.hidden=false;nx.focus()}
 nx.onclick=round;
 document.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){
 n=+x.dataset.n;hits=rounds=0;document.querySelectorAll('[data-n]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});round()}});

@@ -18,7 +18,7 @@ if(!first){first=[t,v];return}
 tries++;
 if(first[1]===v){
 [first[0],t].forEach(function(x){x.classList.remove('up');x.classList.add('ok');x.disabled=true});first=null;found++;
-if(found===n){m.textContent=L.done.replace('{n}',tries);var k='mz-pares-best-'+n*2,o=+Mz.get(k);if(!o||tries<o)Mz.set(k,tries)}else m.textContent=L.good}
+if(found===n){Mz.win(true);m.textContent=L.done.replace('{n}',tries);var k='mz-pares-best-'+n*2,o=+Mz.get(k);if(!o||tries<o)Mz.set(k,tries)}else m.textContent=L.good}
 else{lock=true;m.textContent=L.again;var a=first[0];first=null;
 setTimeout(function(){[a,t].forEach(function(x){x.classList.remove('up');x.textContent='?';x.setAttribute('aria-label',L.card_down)});lock=false},1400)}}
 document.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){start(+x.dataset.n)}});

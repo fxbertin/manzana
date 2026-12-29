@@ -100,7 +100,7 @@ if(typeof module!=='undefined'){module.exports={SCENES:SCENES,pick:pick,svg:svg,
 var L=Mz.L,d=document,b=d.getElementById('board'),o=d.getElementById('opts'),m=d.getElementById('msg'),nx=d.getElementById('next');
 var n=3,si=+Mz.get('mz-erros-cena')||0,s,diff,found;
 function draw(){var v=b.querySelectorAll('svg');v[0].innerHTML=svg(s,[],found);v[1].innerHTML=svg(s,diff,found)}
-function left(){m.textContent=found.length===diff.length?L.erros_done:L.erros_count.replace('{a}',found.length).replace('{b}',diff.length);nx.hidden=found.length<diff.length;o.hidden=!nx.hidden}
+function left(){Mz.win(found.length===diff.length);m.textContent=found.length===diff.length?L.erros_done:L.erros_count.replace('{a}',found.length).replace('{b}',diff.length);nx.hidden=found.length<diff.length;o.hidden=!nx.hidden}
 function tap(e){var r=e.currentTarget.getBoundingClientRect(),i=near(s,diff,found,(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*240/r.height);
 if(i<0){if(found.length<diff.length)m.textContent=L.erros_miss;return}found.push(i);draw();left()}
 function round(){s=SCENES[si%SCENES.length];Mz.set('mz-erros-cena',++si);diff=pick(s,n);found=[];b.className='erros';

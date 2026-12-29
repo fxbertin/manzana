@@ -27,7 +27,7 @@ nx.hidden=true;Mz.touch()}
 function answer(v){
 rounds++;var ok=v===cur.change;if(ok)hits++;
 [].forEach.call(op.children,function(x){x.disabled=true;if(x.textContent===fmt(cur.change))x.classList.add('ok')});
-m.textContent=(ok?L.right:L.seq_wrong)+' '+score()+'\n'+fmt(cur.paid)+' − '+fmt(cur.total)+' = '+fmt(cur.change);nx.hidden=false;nx.focus()}
+Mz.win(ok);m.textContent=(ok?L.right:L.seq_wrong)+' '+score()+'\n'+fmt(cur.paid)+' − '+fmt(cur.total)+' = '+fmt(cur.change);nx.hidden=false;nx.focus()}
 nx.onclick=round;
 document.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){
 lvl=+x.dataset.n;hits=rounds=0;document.querySelectorAll('[data-n]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});round()}});

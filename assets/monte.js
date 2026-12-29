@@ -21,7 +21,7 @@ list.innerHTML='';found.forEach(function(k){var li=d.createElement('li');li.text
 function check(){
 var k=ans.map(function(i){return letters[i]}).join('');ans=[];
 if(!words.hasOwnProperty(k))m.textContent=L.monte_no;else if(found.indexOf(k)>=0)m.textContent=L.monte_rep;
-else{found.push(k);done=found.length>=n;m.textContent=done?L.monte_done:L.monte_yes;nx.hidden=!done}
+else{found.push(k);done=found.length>=n;Mz.win(done);m.textContent=done?L.monte_done:L.monte_yes;nx.hidden=!done}
 draw()}
 cl.onclick=function(){ans=[];draw()};nx.onclick=round;
 d.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){n=+x.dataset.n;d.querySelectorAll('[data-n]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});round()}});

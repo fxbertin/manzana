@@ -17,7 +17,7 @@ var x=document.createElement('button');x.className='opt';x.textContent=v;x.oncli
 function pick(v){
 rounds++;var ok=v===missing;if(ok)hits++;
 [].forEach.call(op.children,function(x){x.disabled=true;if(x.textContent===missing)x.classList.add('ok')});
-m.textContent=(ok?L.right:L.wrong)+' '+score();nx.hidden=false;nx.focus()}
+Mz.win(ok);m.textContent=(ok?L.right:L.wrong)+' '+score();nx.hidden=false;nx.focus()}
 go.onclick=ask;nx.onclick=round;
 document.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){
 n=+x.dataset.n;hits=rounds=0;document.querySelectorAll('[data-n]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});round()}});

@@ -14,7 +14,7 @@ for(var i=0;i<cells;i++)(function(i){var x=document.createElement('button');x.cl
 nx.hidden=true;m.textContent='';Mz.touch()}
 function click(i,x){
 if(done)return;
-if(i===oddIdx){done=true;rounds++;if(!miss)hits++;x.classList.add('ok');[].forEach.call(b.children,function(y){y.disabled=true});m.textContent=L.right+' '+score();nx.hidden=false;nx.focus()}
+if(i===oddIdx){done=true;rounds++;if(!miss)hits++;x.classList.add('ok');[].forEach.call(b.children,function(y){y.disabled=true});Mz.win(true);m.textContent=L.right+' '+score();nx.hidden=false;nx.focus()}
 else{miss=true;x.disabled=true;x.classList.add('no');m.textContent=L.dif_again}}
 nx.onclick=round;
 document.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){

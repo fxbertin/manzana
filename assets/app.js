@@ -8,7 +8,12 @@ setFs(fs);
 d.querySelectorAll('[data-fs]').forEach(function(b){b.onclick=function(){setFs(fs+ +b.dataset.fs);set('mz-fs2',fs)}});
 function days(){try{return JSON.parse(get('mz-days')||'[]')}catch(e){return[]}}
 function hist(k){try{return JSON.parse(get('mz-v-'+L.lang+k))||[]}catch(e){return[]}}
-window.Mz={L:L,get:get,set:set,
+// Zito feliz abaixo da mensagem quando a pessoa vence; some ao começar outra partida
+var me=d.currentScript,joia=null;
+function win(ok){if(joia){joia.remove();joia=null}var m=d.getElementById('msg');if(!ok||!m||!me)return;
+joia=d.createElement('img');joia.className='joia';joia.alt='';joia.src=me.src.replace(/app\.js.*$/,'mascote-joia.png');m.parentNode.insertBefore(joia,m.nextSibling)}
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#next,[data-n]'))win(false)},true);
+window.Mz={L:L,get:get,set:set,win:win,
 // sorteia primeiro o que ainda não apareceu; depois, o que apareceu há mais tempo
 fresh:function(k,list,id){var h=hist(k);return list.map(function(e){return[h.indexOf(id?id(e):e),Math.random(),e]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(a){return a[2]})},
 used:function(k,v){set('mz-v-'+L.lang+k,JSON.stringify(hist(k).filter(function(x){return x!==v}).concat([v]).slice(-500)))},

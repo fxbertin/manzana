@@ -29,7 +29,7 @@ x.onclick=function(){if(cur.ans.length<cur.k.length){cur.ans.push(i);draw();chec
 function check(){
 if(cur.ans.length<cur.k.length)return;
 var s=cur.ans.map(function(i){return cur.pool[i]}).join('');
-if(s===cur.k){cur.done=true;rounds++;if(!cur.miss)hits++;draw();m.textContent=L.embar_ok.replace('{w}',cur.disp.join(''))+' '+score();nx.hidden=false;nx.focus()}
+if(s===cur.k){cur.done=true;rounds++;if(!cur.miss)hits++;draw();Mz.win(true);m.textContent=L.embar_ok.replace('{w}',cur.disp.join(''))+' '+score();nx.hidden=false;nx.focus()}
 else{cur.miss=true;m.textContent=L.embar_again}}
 cl.onclick=function(){if(cur.done)return;cur.ans=[];m.textContent=L.embar_q;draw()};
 nx.onclick=round;

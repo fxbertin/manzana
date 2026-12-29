@@ -27,7 +27,7 @@ function pick(v){
 if(sel<0)return;
 if(sol[sel]!==v){m.textContent=L.sudoku_no;return}
 g[sel]=v;fix[sel]=true;sel=g.indexOf(-1);m.textContent='';
-if(sel<0){m.textContent=L.sudoku_done;nx.hidden=false}
+if(sel<0){Mz.win(true);m.textContent=L.sudoku_done;nx.hidden=false}
 draw()}
 nx.onclick=round;
 d.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){lvl=+x.dataset.n;d.querySelectorAll('[data-n]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});round()}});
