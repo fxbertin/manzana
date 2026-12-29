@@ -37,6 +37,16 @@ if(ios&&!app)ib.hidden=false;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;ib.hidden=app});
 window.addEventListener('appinstalled',function(){ib.hidden=true});
 ib.onclick=function(){if(ask){ask.prompt();ask=null;ib.hidden=true}else d.getElementById('ioshelp').hidden=false}}
+// nos jogos, a tela não apaga; após 5 minutos sem toque, volta a poder apagar
+if(hb&&hb.dataset.g!=='home'&&nav.wakeLock){
+var lock=null,asking=false,timer=null;
+var release=function(){clearTimeout(timer);timer=null;if(lock){lock.release().catch(function(){});lock=null}};
+var awake=function(){if(d.visibilityState!=='visible')return;clearTimeout(timer);timer=setTimeout(release,3e5);
+if((lock&&!lock.released)||asking)return;asking=true;
+nav.wakeLock.request('screen').then(function(l){asking=false;lock=l;if(!timer)release()},function(){asking=false})};
+['pointerdown','pointerup','keydown'].forEach(function(ev){d.addEventListener(ev,awake)});
+d.addEventListener('visibilitychange',function(){if(d.visibilityState==='visible')awake();else release()});
+awake()}
 var dn=d.getElementById('days');if(dn)dn.textContent=days().length;
 var ex=d.getElementById('export');
 if(ex)ex.onclick=function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('mz-')===0)o[k]=localStorage.getItem(k)}
