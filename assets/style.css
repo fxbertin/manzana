@@ -112,3 +112,10 @@ details>:not(summary){margin-left:.2rem;margin-right:.2rem}
 .joia{display:block;width:min(150px,42%);height:auto;margin:.25rem auto}
 .steps{display:flex;flex-direction:column;gap:.6rem}
 .steps h2{margin:.2rem 0;text-align:center}
+.nums{display:grid;gap:.4rem;max-width:26rem}
+.cups{position:relative;height:12rem;max-width:26rem}
+.cup{position:absolute;bottom:0;width:33.33%;height:100%;border:0;background:none;padding:0;transition:left var(--t,.8s) ease-in-out}
+.cup svg{position:absolute;bottom:1rem;left:10%;width:80%;height:7rem;transition:transform .35s}
+.cup.lift svg{transform:translateY(-3.5rem)}
+.cup.has .coin{position:absolute;bottom:1rem;left:calc(50% - 1.4rem);width:2.8rem;height:2.8rem;border-radius:50%;background:#f2b705;border:3px solid #8a5a33}
+.cup.has:not(.lift) .coin{visibility:hidden;transition:visibility 0s .35s}

@@ -18,5 +18,6 @@ Site de estímulo mental para idosos, em português (`/`) e inglês (`/en/`). HT
 - O jogo das diferenças tem 6 cenas (casa, praia, cozinha, fazenda, aquário, noite), mostradas em sequência.
 - Dominó de figuras (`domino.js`): a corrente não repete figuras, então só uma peça encaixa por vez.
 - Labirinto (`lab.js`): 5x5, 7x7 e 9x9, gerado a cada partida; toque em linha reta ou setas do teclado.
+- Números em ordem (`nums.js`) e Onde está a moeda? (`moeda.js`).
 - Miniaturas dos cards: `thumbs.js` (jogo novo precisa de uma).
 - Quanto custa? (`soma.js`, usa `shop` do i18n) e Coloque em ordem (`ordem.js`; tarefas em `tasks`, o título e 5 passos, próprias de cada idioma).
