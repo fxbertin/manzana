@@ -48,7 +48,7 @@ ${k==='ditado'?'<p id="q" class="frase"></p>':'<div id="board" class="board"></d
 ${k==='cross'?'<div id="clues" class="clues"></div>':''}\n<details class="about"><summary>${t.about_btn}</summary><h2>${t.trains_h2}</h2><p>${t[k+'_trains']}</p><h2>${t.tips_h2}</h2><p>${t[k+'_tips']}</p></details>`;
   }
   const foot=`</main><footer>${t.disclaimer}</footer>
-<script src="${a}/i18n.js"></script><script src="${a}/app.js"></script>${k==='pontos'?`<script src="${a}/desenhos.js"></script>`:''}${k==='home'?'':`<script src="${a}/${({soma:'soma',ordem:'ordem',lab:'lab',domino:'domino',cal:'cal',erros:'erros',quadro:'quadro',monte:'monte',sudoku:'sudoku',cross:'cross',memory:'pares',sumiu:'sumiu',ditado:'ditado',seq:'seq',troco:'troco',dif:'dif',cat:'cat',hora:'hora',caca:'caca',embar:'embar',pontos:'pontos'})[k]}.js"></script>`}
+<script src="${a}/i18n.js"></script><script src="${a}/app.js"></script>${k==='pontos'?`<script src="${a}/desenhos.js"></script>`:''}${k==='monte'?`<script src="${a}/bonus.js"></script>`:''}${k==='home'?'':`<script src="${a}/${({soma:'soma',ordem:'ordem',lab:'lab',domino:'domino',cal:'cal',erros:'erros',quadro:'quadro',monte:'monte',sudoku:'sudoku',cross:'cross',memory:'pares',sumiu:'sumiu',ditado:'ditado',seq:'seq',troco:'troco',dif:'dif',cat:'cat',hora:'hora',caca:'caca',embar:'embar',pontos:'pontos'})[k]}.js"></script>`}
 </body></html>
 `;
   if(/undefined/.test(head+body+foot)){console.error('ERRO: "undefined" em '+f);process.exit(1)}

@@ -7,7 +7,7 @@ Site de estímulo mental para idosos, em português (`/`) e inglês (`/en/`). HT
 - Progresso: localStorage, chaves `mz-*`; exportar e importar na tela inicial.
 - SEO: canonical, hreflang, Open Graph, JSON-LD, sitemap. Imagens de prévia: `assets/og-pt.png` e `assets/og-en.png` (1200x630); o gerador inclui as tags se os arquivos existirem.
 - Palavras cruzadas (`assets/cross.js`; dicas em `xw` no i18n, formato `PALAVRA:dica|...`).
-- Monte palavras (`monte.js`; conjuntos em `sets` no i18n) e Sudoku de figuras (`sudoku.js`).
+- Monte palavras (`monte.js`; conjuntos em `sets` no i18n; palavras bônus em `bonus.js`, geradas de dicionários Hunspell pt-BR VERO (LGPLv3/MPL) e en-US (SCOWL). Conjunto de letras novo precisa de bônus novas) e Sudoku de figuras (`sudoku.js`).
 - O app se atualiza sozinho: publique após rodar `node gerar.js`.
 - Complete o quadro (`quadro.js`, figuras em SVG).
 - Jogos: Pares (`assets/pares.js`) , O que sumiu? (`assets/sumiu.js`) , Complete o ditado (`assets/ditado.js`; ditados em `sayings` no i18n, próprios de cada idioma).

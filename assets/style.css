@@ -53,6 +53,7 @@ h3{font-family:Georgia,"Times New Roman",serif;color:var(--teal2);font-size:1.15
 .cell.sel{background:var(--sun);border-color:#c25e00}
 .cell.found{background:var(--sunbg);border-color:var(--sun);color:var(--teal2)}
 .words{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-weight:700}
+.words .bonus{color:inherit;font-style:italic}
 .words .done{text-decoration:line-through;color:#5a6b73}
 .hint{font-size:4rem;text-align:center;line-height:1.2}
 .slots{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0}

@@ -4,8 +4,8 @@ var n=3,order=[],hits=0,rounds=0,cur;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function score(){return L.score.replace('{a}',hits).replace('{b}',rounds)}
 function round(){
-if(!order.length)order=shuffle(S.map(function(_,i){return i}));
-cur=S[order.pop()];
+if(!order.length)order=Mz.fresh('ditado',S.map(function(_,i){return i}));
+var i=order.shift();Mz.used('ditado',i);cur=S[i];
 q.textContent=cur[0]+' ';var s=document.createElement('span');s.className='blank';q.appendChild(s);
 var all=shuffle([cur[1]].concat(shuffle(cur[2].slice()).slice(0,n-1)));
 op.innerHTML='';
